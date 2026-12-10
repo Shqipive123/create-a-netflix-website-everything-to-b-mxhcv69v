@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="Keep your favorite movies and shows together in a locally saved watchlist.">
+  <title>My List — Netflix UI Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body class="subpage" data-page="list">
+  <a class="skip-link" href="#main">Skip to content</a><div id="siteHeader"></div>
+  <main id="main" class="page-main">
+    <section class="collection-intro list-intro"><div><span class="eyebrow">YOUR PERSONAL COLLECTION</span><h1>My List</h1><p>Less searching, more watching. All your next favorites, in one place.</p><span class="intro-note">Saved on this browser when local storage is available.</span></div><button class="quiet-button" id="clearListButton">Clear my list</button></section>
+    <section class="collection-controls" aria-label="Filter saved titles">
+      <div class="collection-search"><span aria-hidden="true">⌕</span><input id="collectionSearch" type="search" placeholder="Find a saved title" aria-label="Search your list"></div>
+      <div class="select-wrap"><label for="sortSelect">Sort by</label><select id="sortSelect"><option value="featured">Recently saved</option><option value="newest">Release year: newest</option><option value="oldest">Release year: oldest</option><option value="az">Title: A–Z</option></select></div>
+      <button class="layout-toggle" id="layoutToggle" aria-label="Switch to compact layout" aria-pressed="false">▦ <span>Compact view</span></button>
+    </section>
+    <div class="collection-genres" id="collectionGenres" aria-label="Saved title genres"></div>
+    <div class="results-heading"><h2 id="resultsHeading">Saved for later</h2><span id="resultCount" role="status" aria-live="polite"></span></div>
+    <div class="collection-grid" id="collectionGrid"></div>
+    <section class="collection-empty" id="collectionEmpty" hidden><span class="empty-symbol" aria-hidden="true">＋</span><h2 id="listEmptyTitle">Your next movie night starts here</h2><p id="listEmptyCopy">Add movies and shows with the + button. They’ll be waiting right here.</p><button class="button button-white" id="clearFilters">Reset filters</button><a class="button button-white" id="emptyExplore" href="movies.html">Discover movies</a></section>
+    <noscript><p class="notice">Enable JavaScript to view your saved list.</p></noscript>
+  </main>
+  <div id="siteFooter"></div><div id="siteDialogs"></div>
+  <script src="script.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,3 +1,5 @@
+/* The original home-page application is isolated from the secondary pages. */
+if (!document.body.dataset.page || document.body.dataset.page === "home") {
 const image = (id, width = 900) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`;
 
 const titles = [
@@ -8,7 +10,7 @@ const titles = [
     cast: "Matthew McConaughey, Anne Hathaway, Jessica Chastain", director: "Christopher Nolan", trailer: "https://www.youtube.com/watch?v=zSWdZVtXT7E", trending: true
   },
   {
-    id: "stranger-things", title: "Stranger Things", type: "tv", year: 2016, rating: "TV-14", duration: "4 seasons", match: 97,
+    id: "stranger-things", title: "Stranger Things", type: "tv", year: 2016, rating: "TV-14", duration: "Series", match: 97,
     genres: ["Sci-Fi", "Thriller", "Drama"], image: image("photo-1519608487953-e999c86e7455"),
     description: "When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces, and one extraordinary little girl.",
     cast: "Millie Bobby Brown, Winona Ryder, David Harbour", director: "The Duffer Brothers", trending: true
@@ -78,7 +80,7 @@ const titles = [
 let saved;
 try {
   const stored = JSON.parse(localStorage.getItem("cinema-my-list") || "[]");
-  saved = new Set(Array.isArray(stored) ? stored.filter(id => titles.some(t => t.id === id)) : []);
+  saved = new Set(Array.isArray(stored) ? stored.filter(id => typeof id === "string") : []);
 } catch { saved = new Set(); }
 
 let currentView = "home";
@@ -104,8 +106,9 @@ function saveTitle(id) {
   if (!title) return;
   const wasSaved = saved.has(id);
   wasSaved ? saved.delete(id) : saved.add(id);
-  try { localStorage.setItem("cinema-my-list", JSON.stringify([...saved])); } catch {}
-  notify(wasSaved ? `${title.title} removed from My List` : `${title.title} added to My List`);
+  let persisted = true;
+  try { localStorage.setItem("cinema-my-list", JSON.stringify([...saved])); } catch { persisted = false; }
+  notify(persisted ? (wasSaved ? `${title.title} removed from My List` : `${title.title} added to My List`) : "Browser storage is unavailable. Changes last only on this page.");
   document.querySelectorAll(`[data-save="${id}"]`).forEach(button => updateSaveButton(button, id));
   if (currentTitle?.id === id) updateSaveButton(document.getElementById("detailSave"), id);
   if (currentView === "list") render();
@@ -128,7 +131,7 @@ function cardMarkup(title, rank) {
       <span class="card-title ${title.title.length > 16 ? "small-title" : ""}">${title.title}</span>
     </div>
     <div class="card-bottom">
-      <div class="card-meta"><span class="match">${title.match}% match</span><span class="rating-tag">${title.rating}</span><span>${title.year}</span></div>
+      <div class="card-meta"><span class="match" title="Illustrative demo value, not a personalized recommendation">${title.match}% match</span><span class="rating-tag">${title.rating}</span><span>${title.year}</span></div>
       <button class="card-save ${saved.has(title.id) ? "saved" : ""}" data-save="${title.id}" aria-label="${saved.has(title.id) ? "Remove from" : "Add to"} My List" aria-pressed="${saved.has(title.id)}">${icon(saved.has(title.id) ? "check" : "plus")}</button>
     </div>`;
   return `<article class="movie-card ${rank ? "rank-card" : ""}">${rank ? `<span class="rank-number" aria-hidden="true">${rank}</span><div class="rank-content">${art}</div>` : art}</article>`;
@@ -157,7 +160,7 @@ function render() {
     else button.removeAttribute("aria-current");
   });
 
-  let items = titles.filter(t => {
+  const items = titles.filter(t => {
     const viewMatch = currentView === "tv" ? t.type === "tv" : currentView === "movies" ? t.type === "movie" : currentView === "new" ? t.trending : currentView === "list" ? saved.has(t.id) : true;
     const genreMatch = currentGenre === "All" || t.genres.includes(currentGenre);
     const queryMatch = !query || `${t.title} ${t.genres.join(" ")} ${t.cast} ${t.director}`.toLowerCase().includes(query);
@@ -177,7 +180,7 @@ function render() {
     catalog.innerHTML = sectionMarkup(heading, items);
   } else {
     catalog.innerHTML =
-      sectionMarkup("Trending Now", titles.filter(t => t.trending), false, "The conversation starts here") +
+      sectionMarkup("Trending Now", titles.filter(t => t.trending), false, "Curated demo picks") +
       sectionMarkup("Top 10 in This Collection", [titles[0], titles[2], titles[1], titles[5], titles[4], titles[3]], true) +
       sectionMarkup("Sci-Fi & Other Worlds", titles.filter(t => t.genres.includes("Sci-Fi")), false, "A little further from ordinary") +
       sectionMarkup("Critically Acclaimed", [titles[9], titles[8], titles[6], titles[3], titles[4], titles[7]], false, "Extraordinary, from start to finish");
@@ -192,11 +195,12 @@ function openDetails(id) {
   document.getElementById("detailTitle").textContent = title.title;
   document.getElementById("detailArt").style.backgroundImage = `url("${title.image}")`;
   document.getElementById("detailDescription").textContent = title.description;
-  document.getElementById("detailMeta").innerHTML = `<span class="match">${title.match}% match</span><span>${title.year}</span><span class="rating-tag">${title.rating}</span><span>${title.duration}</span><span class="hd-tag">HD</span>`;
+  document.getElementById("detailMeta").innerHTML = `<span class="match" title="Illustrative demo value">${title.match}% match</span><span>${title.year}</span><span class="rating-tag">${title.rating}</span><span>${title.duration}</span><span class="hd-tag">HD</span>`;
   document.getElementById("detailFacts").innerHTML = `<p><span>Cast:</span> ${title.cast}</p><p><span>${title.type === "tv" ? "Created by" : "Director"}:</span> ${title.director}</p><p><span>Genres:</span> ${title.genres.join(", ")}</p>`;
   const link = document.getElementById("trailerLink");
-  link.href = title.trailer || `https://www.youtube.com/results?search_query=${encodeURIComponent(title.title + " " + title.year + " official trailer")}`;
-  link.innerHTML = `${icon("play")}${title.trailer ? "Watch Trailer" : "Find Trailer"}`;
+  link.href = `watch.html?title=${encodeURIComponent(title.id)}`;
+  link.removeAttribute("target");
+  link.innerHTML = `${icon("play")}Preview Trailer`;
   updateSaveButton(document.getElementById("detailSave"), id);
   document.body.classList.add("modal-open");
   dialog.showModal();
@@ -261,7 +265,7 @@ catalog.addEventListener("keydown", event => {
 
 document.getElementById("heroInfo").addEventListener("click", () => openDetails("interstellar"));
 document.getElementById("heroPlay").addEventListener("click", () => {
-  window.open(titles[0].trailer, "_blank", "noopener,noreferrer");
+  location.href = "watch.html?title=interstellar";
 });
 document.getElementById("dialogClose").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", event => {
@@ -308,14 +312,28 @@ document.getElementById("profileToggle").addEventListener("click", () => toggleM
 document.getElementById("notificationToggle").addEventListener("click", () => toggleMenu("notificationToggle", "notificationPanel"));
 document.getElementById("profileList").addEventListener("click", () => setView("list"));
 document.getElementById("profileReset").addEventListener("click", () => {
+  if (!window.confirm("Remove all saved titles from this browser?")) return;
   saved.clear();
-  try { localStorage.setItem("cinema-my-list", "[]"); } catch {}
+  let persisted = true;
+  try { localStorage.setItem("cinema-my-list", "[]"); } catch { persisted = false; }
   closeMenus();
   render();
-  notify("Your saved list has been cleared");
+  if (currentTitle) updateSaveButton(document.getElementById("detailSave"),currentTitle.id);
+  notify(persisted ? "Your saved list has been cleared" : "Storage is unavailable. List cleared on this page only.");
 });
 document.getElementById("resetFilters").addEventListener("click", () => setView("home"));
 document.getElementById("exploreButton").addEventListener("click", () => setView("movies"));
 document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenus(); });
 window.addEventListener("scroll", () => document.getElementById("header").classList.toggle("scrolled", window.scrollY > 35), { passive: true });
+window.addEventListener("storage", event => {
+  if (event.key === "cinema-my-list" || event.key === null) {
+    try {
+      const value = JSON.parse(localStorage.getItem("cinema-my-list") || "[]");
+      saved = new Set(Array.isArray(value) ? value.filter(id => typeof id === "string") : []);
+    } catch { saved = new Set(); }
+    render();
+    if (currentTitle) updateSaveButton(document.getElementById("detailSave"),currentTitle.id);
+  }
+});
 render();
+}

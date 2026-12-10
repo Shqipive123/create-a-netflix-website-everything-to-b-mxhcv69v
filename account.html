@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="Personalize your local demo profile and manage your saved browsing data.">
+  <title>Profile Settings — Netflix UI Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body class="subpage" data-page="account">
+  <a class="skip-link" href="#main">Skip to content</a><div id="siteHeader"></div>
+  <main id="main" class="page-main settings-main">
+    <section class="collection-intro"><span class="eyebrow">MAKE YOURSELF AT HOME</span><h1>Your profile</h1><p>A little personal touch for your next movie night.</p></section>
+    <div class="settings-layout">
+      <aside class="settings-sidebar"><a class="active" href="#profileSection">Profile</a><a href="#preferencesSection">Browsing preferences</a><a href="#dataSection">Your data</a><a href="help.html">Help & about ↗</a></aside>
+      <div class="settings-content">
+        <form id="profileForm">
+          <section class="settings-card" id="profileSection">
+            <div class="settings-card-heading"><h2>Profile details</h2><span>LOCAL PROFILE</span></div>
+            <div class="profile-preview"><span class="avatar large-avatar" id="avatarPreview"><span></span></span><div><strong id="profilePreviewName">Movie lover</strong><p>Your profile lives on this browser.</p></div></div>
+            <label class="field-label" for="profileName">Profile name</label>
+            <input class="settings-input" id="profileName" name="name" maxlength="30" required autocomplete="nickname" placeholder="Movie lover">
+            <fieldset class="avatar-fieldset"><legend>Choose an avatar color</legend><div class="color-options">
+              <label class="color-choice" style="--avatar-color:#d99b5c"><input type="radio" name="color" value="gold" checked><span></span><span class="sr-only">Golden</span></label>
+              <label class="color-choice" style="--avatar-color:#4296aa"><input type="radio" name="color" value="blue"><span></span><span class="sr-only">Ocean blue</span></label>
+              <label class="color-choice" style="--avatar-color:#9374c8"><input type="radio" name="color" value="purple"><span></span><span class="sr-only">Purple</span></label>
+              <label class="color-choice" style="--avatar-color:#72a57a"><input type="radio" name="color" value="green"><span></span><span class="sr-only">Forest green</span></label>
+              <label class="color-choice" style="--avatar-color:#cf646a"><input type="radio" name="color" value="red"><span></span><span class="sr-only">Rose red</span></label>
+            </div></fieldset>
+          </section>
+          <section class="settings-card" id="preferencesSection">
+            <div class="settings-card-heading"><h2>Browsing preferences</h2></div>
+            <label class="preference-row" for="compactPreference"><span><strong>Compact collection view</strong><small>Show more titles in each row on larger screens.</small></span><input class="switch-input" id="compactPreference" name="compact" type="checkbox"></label>
+            <label class="preference-row" for="motionPreference"><span><strong>Reduce motion</strong><small>Disable hover animations and smooth scrolling.</small></span><input class="switch-input" id="motionPreference" name="reduceMotion" type="checkbox"></label>
+            <p class="settings-hint">Trailer playback always requires a click. Your device’s reduced-motion preference is also respected.</p>
+          </section>
+          <div class="settings-save"><button class="button button-white" type="submit">Save changes</button><button class="quiet-button" id="discardChanges" type="button">Discard changes</button><span id="settingsStatus" role="status" aria-live="polite"></span></div>
+        </form>
+        <section class="settings-card data-card" id="dataSection">
+          <div class="settings-card-heading"><h2>Your data</h2></div>
+          <p>This demo has no login, billing, or cloud account. Your profile, list, and recent trailer history are stored locally when browser storage is available.</p>
+          <div class="data-stat"><span>Saved titles</span><a id="savedCount" href="my-list.html">0 titles →</a></div>
+          <div class="data-actions"><button class="quiet-button" id="exportData">Export my data</button><button class="quiet-button danger-button" id="resetData">Reset local data</button></div>
+        </section>
+      </div>
+    </div>
+    <noscript><p class="notice">Enable JavaScript to save your profile preferences.</p></noscript>
+  </main>
+  <div id="siteFooter"></div><div id="siteDialogs"></div>
+  <script src="script.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

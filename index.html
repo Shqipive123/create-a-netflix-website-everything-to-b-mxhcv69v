@@ -25,7 +25,6 @@
     <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4ZM16 9l6 6M22 9l-6 6"/></symbol>
     <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3 10 14M10 3H3v18h18v-7"/></symbol>
   </svg>
-
   <header class="header" id="header">
     <a href="index.html" class="brand" aria-label="Netflix home">NETFLIX</a>
     <nav class="desktop-nav" aria-label="Main navigation">
@@ -56,7 +55,6 @@
       </div>
     </div>
   </header>
-
   <main>
     <section class="hero" id="hero" aria-labelledby="heroTitle">
       <div class="hero-image"></div><div class="hero-shade"></div>
@@ -74,7 +72,6 @@
       <div class="hero-side"><span class="sound-indicator" title="Static artwork — no background audio"><svg><use href="#i-volume"/></svg></span><span class="hero-rating">PG-13</span></div>
       <div class="hero-bottom"><span>EXTRAORDINARY STORIES. ONE PLACE.</span><span class="hero-indicator"><i></i><i></i><i></i></span></div>
     </section>
-
     <section class="browse-toolbar" aria-label="Browse options">
       <div class="browse-heading"><h2 id="viewTitle">Your next obsession</h2><span id="viewSubtitle">Stories worth staying in for.</span></div>
       <div class="genre-pills" aria-label="Filter by genre">
@@ -110,12 +107,13 @@
       <div class="detail-art-content"><span class="original-label"><span class="netflix-n">N</span><span>FEATURED TITLE</span></span><h2 id="detailTitle"></h2></div>
     </div>
     <div class="detail-body">
-      <div class="detail-actions"><a class="button button-white" id="trailerLink" href="#" target="_blank" rel="noopener noreferrer"><svg><use href="#i-play"/></svg>Watch Trailer</a><button class="round-button" id="detailSave" aria-label="Add to My List"><svg><use href="#i-plus"/></svg></button></div>
+      <div class="detail-actions"><a class="button button-white" id="trailerLink" href="#" rel="noopener noreferrer"><svg><use href="#i-play"/></svg>Watch Trailer</a><button class="round-button" id="detailSave" aria-label="Add to My List"><svg><use href="#i-plus"/></svg></button></div>
       <div class="detail-columns"><div><div class="detail-meta" id="detailMeta"></div><p class="detail-description" id="detailDescription"></p></div><div class="detail-facts" id="detailFacts"></div></div>
       <div class="trailer-note"><svg><use href="#i-external"/></svg>Preview trailers on the player page. This is a browsing demo, not a streaming service.</div>
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="router.js"></script>
   <script src="script.js"></script>
   <script src="app.js"></script>
 </body>

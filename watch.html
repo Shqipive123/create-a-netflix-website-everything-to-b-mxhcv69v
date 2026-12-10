@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="Preview a trailer and discover related movies and shows.">
+  <title>Trailer Player — Netflix UI Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body class="subpage" data-page="watch">
+  <a class="skip-link" href="#main">Skip to content</a><div id="siteHeader"></div>
+  <main id="main" class="page-main watch-main">
+    <a class="back-link" href="movies.html" id="watchBack">← Back to collection</a>
+    <section class="player-section" aria-label="Trailer player">
+      <div class="player-stage" id="playerStage"><p>Loading title…</p></div>
+      <div class="player-caption"><span><i></i> TRAILER PREVIEW</span><a id="youtubeFallback" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></div>
+    </section>
+    <section class="watch-info">
+      <div><span class="eyebrow">TONIGHT’S PICK</span><h1 id="watchTitle">Trailer preview</h1><div class="watch-meta" id="watchMeta"></div><p id="watchDescription"></p></div>
+      <div class="watch-side"><button class="button button-glass" id="watchSave">＋ My List</button><div id="watchFacts"></div></div>
+    </section>
+    <p class="notice player-disclaimer">Independent browsing demo. No full films or episodes. Trailer playback depends on YouTube availability and embedding permissions.</p>
+    <section class="related-section"><div class="results-heading"><h2>More like this</h2><a href="movies.html" id="relatedExplore">Explore all →</a></div><div class="collection-grid" id="relatedGrid"></div></section>
+    <noscript><p class="notice">Enable JavaScript to load title details. You can search for official trailers directly on YouTube.</p></noscript>
+  </main>
+  <div id="siteFooter"></div><div id="siteDialogs"></div>
+  <script src="script.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

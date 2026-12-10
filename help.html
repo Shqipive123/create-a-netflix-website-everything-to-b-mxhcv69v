@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="Learn how browsing, saved lists, profiles, and trailer playback work in this independent demo.">
+  <title>Help & About — Netflix UI Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body class="subpage" data-page="help">
+  <a class="skip-link" href="#main">Skip to content</a><div id="siteHeader"></div>
+  <main id="main" class="page-main help-main">
+    <section class="collection-intro"><span class="eyebrow">A LITTLE HELP, A BETTER MOVIE NIGHT</span><h1>How can we help?</h1><p>Everything you need to know about this browsing experience.</p></section>
+    <div class="collection-search help-search"><span aria-hidden="true">⌕</span><input type="search" id="helpSearch" aria-label="Search help topics" placeholder="Search help topics"></div>
+    <div class="help-shortcuts"><a href="movies.html"><span>▷</span><strong>Discover titles</strong><small>Search, filter, and explore →</small></a><a href="my-list.html"><span>＋</span><strong>Manage My List</strong><small>Your favorites, together →</small></a><a href="account.html"><span>☺</span><strong>Personalize your profile</strong><small>Your name and preferences →</small></a></div>
+    <section class="faq-section" aria-labelledby="faqHeading">
+      <h2 id="faqHeading">Frequently asked questions</h2>
+      <div id="faqItems">
+        <details class="faq-item"><summary>Is this the official Netflix website?</summary><p>No. This is an independent, Netflix-inspired interface demo. It is not affiliated with, endorsed by, or connected to Netflix. Do not enter Netflix credentials here.</p></details>
+        <details class="faq-item"><summary>Can I watch full movies or episodes?</summary><p>No. This site provides title discovery and trailer previews only. Interstellar has a YouTube trailer player; other titles link to YouTube trailer search. Full movies and episodes are not hosted or provided.</p></details>
+        <details class="faq-item"><summary>How do I save a title to My List?</summary><p>Select the + button on a title card or in its details. A checkmark means it is saved. Open <a href="my-list.html">My List</a> to view, search, or remove saved titles.</p></details>
+        <details class="faq-item"><summary>Where are my profile and saved titles stored?</summary><p>They are stored in your browser’s local storage when available. They are not uploaded to a server or shared across devices. Private browsing, clearing site data, or changing browsers can remove or separate your saved data.</p></details>
+        <details class="faq-item"><summary>Why won’t a trailer play?</summary><p>YouTube availability and embedding permissions can vary by region, browser, or video owner. Network restrictions, privacy extensions, and ad blockers may also affect playback. Use the YouTube link on the player page if the embedded video is unavailable.</p></details>
+        <details class="faq-item"><summary>Are the artwork and rankings official?</summary><p>No. The artwork uses illustrative Unsplash photographs, not official movie posters. Featured ordering and the home page’s match percentages are demonstration UI values, not personalized recommendations or live Netflix rankings.</p></details>
+        <details class="faq-item"><summary>How do search and genre filters work?</summary><p>Open <a href="movies.html">Movies</a> or <a href="tv-shows.html">TV Shows</a>, enter a title, cast member, or genre, and choose a genre chip. Search and genre filters work together. Sorting changes the order without removing your filters.</p></details>
+        <details class="faq-item"><summary>How do I export or reset my data?</summary><p>Visit <a href="account.html#dataSection">Your data</a> in profile settings. Export downloads a JSON file containing your local profile, list, and recent trailer history. Reset asks for confirmation before removing this demo’s local data.</p></details>
+        <details class="faq-item"><summary>Does the website support keyboard navigation?</summary><p>Yes. Use Tab to move between controls, Enter or Space to activate buttons, and Escape to close dialogs. The pages include visible focus states, labeled inputs, and support for reduced motion.</p></details>
+      </div>
+      <p class="notice" id="helpEmpty" hidden>No matching help topics. Try “trailer”, “list”, or “profile”.</p>
+      <span class="sr-only" id="helpCount" role="status" aria-live="polite"></span>
+    </section>
+    <section class="about-note"><span class="eyebrow">BUILT FOR EXPLORING</span><h2>A demo with honest boundaries.</h2><p>Browsing, filters, saved lists, preferences, and page navigation work in the browser. Authentication, subscriptions, cloud syncing, and full-film streaming are not included.</p><a class="text-button" href="index.html">Back to browsing →</a></section>
+  </main>
+  <div id="siteFooter"></div><div id="siteDialogs"></div>
+  <script src="script.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

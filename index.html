@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="A cinematic, Netflix-inspired streaming interface demo.">
+  <title>Netflix — Browse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="7.2"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 14 8-14 8Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4ZM16 9l6 6M22 9l-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3 10 14M10 3H3v18h18v-7"/></symbol>
+  </svg>
+
+  <header class="header" id="header">
+    <a href="#" class="brand" aria-label="Netflix home">NETFLIX</a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="home">Home</button>
+      <button class="nav-link" data-view="tv">TV Shows</button>
+      <button class="nav-link" data-view="movies">Movies</button>
+      <button class="nav-link" data-view="new">New & Popular</button>
+      <button class="nav-link" data-view="list">My List</button>
+    </nav>
+    <div class="header-right">
+      <div class="search-wrap" id="searchWrap">
+        <button class="icon-button" id="searchToggle" aria-label="Search titles" aria-expanded="false">
+          <svg><use href="#i-search"/></svg>
+        </button>
+        <input id="searchInput" type="search" placeholder="Titles, genres, people" aria-label="Search titles and genres" autocomplete="off">
+      </div>
+      <span class="kids-link">Kids</span>
+      <div class="notification-wrap">
+        <button class="icon-button notification-button" id="notificationToggle" aria-label="Notifications" aria-expanded="false">
+          <svg><use href="#i-bell"/></svg><span class="notification-dot"></span>
+        </button>
+        <div class="notification-panel" id="notificationPanel" hidden>
+          <strong>You're all caught up.</strong>
+          <p>Your next favorite is waiting. Explore this week's trending titles.</p>
+        </div>
+      </div>
+      <button class="profile-button" id="profileToggle" aria-label="Open profile menu" aria-expanded="false">
+        <span class="avatar"><span></span></span>
+        <span class="profile-arrow"></span>
+      </button>
+      <div class="profile-menu" id="profileMenu" hidden>
+        <span class="profile-name">Movie lover</span>
+        <button id="profileList">My List <span>→</span></button>
+        <button id="profileReset">Clear saved titles</button>
+        <p>Netflix-inspired interface demo</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <div class="hero-image"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="original-label"><span class="netflix-n">N</span><span>F I L M</span></div>
+        <p class="hero-eyebrow">A CHRISTOPHER NOLAN FILM</p>
+        <h1 id="heroTitle">INTERSTELLAR</h1>
+        <div class="hero-ranking"><span class="top-ten-badge">TOP<br>10</span><strong>#1 in Movies Today</strong></div>
+        <p class="hero-description">A team of explorers travels beyond this galaxy to discover whether mankind has a future among the stars.</p>
+        <div class="hero-actions">
+          <button class="button button-white" id="heroPlay"><svg><use href="#i-play"/></svg>Play Trailer</button>
+          <button class="button button-glass" id="heroInfo"><svg><use href="#i-info"/></svg>More Info</button>
+        </div>
+      </div>
+      <div class="hero-side">
+        <span class="sound-indicator" title="Static artwork — no background audio"><svg><use href="#i-volume"/></svg></span>
+        <span class="hero-rating">PG-13</span>
+      </div>
+      <div class="hero-bottom"><span>EXTRAORDINARY STORIES. ONE PLACE.</span><span class="hero-indicator"><i></i><i></i><i></i></span></div>
+    </section>
+
+    <section class="browse-toolbar" aria-label="Browse options">
+      <div class="browse-heading"><h2 id="viewTitle">Your next obsession</h2><span id="viewSubtitle">Stories worth staying in for.</span></div>
+      <div class="genre-pills" aria-label="Filter by genre">
+        <button class="genre-pill active" data-genre="All" aria-pressed="true">For you</button>
+        <button class="genre-pill" data-genre="Sci-Fi" aria-pressed="false">Sci-Fi</button>
+        <button class="genre-pill" data-genre="Thriller" aria-pressed="false">Thrillers</button>
+        <button class="genre-pill" data-genre="Drama" aria-pressed="false">Drama</button>
+        <button class="genre-pill" data-genre="Adventure" aria-pressed="false">Adventure</button>
+      </div>
+    </section>
+
+    <div id="catalog" class="catalog"></div>
+    <div class="empty-state" id="emptyState" hidden>
+      <svg><use href="#i-search"/></svg>
+      <h2 id="emptyTitle">No titles found</h2>
+      <p id="emptyMessage">Try another title or choose a different genre.</p>
+      <button class="button button-white" id="resetFilters">Explore all titles</button>
+    </div>
+
+    <section class="editorial-banner" id="editorialBanner">
+      <div class="editorial-copy"><span class="eyebrow">THE BIG SCREEN, AT HOME</span><h2>Some stories stay with you.</h2><p>Find a new world to get lost in. Your next great movie night starts here.</p><button class="text-button" id="exploreButton">Explore the collection <svg><use href="#i-chevron"/></svg></button></div>
+      <div class="editorial-art" aria-hidden="true"><span>ESCAPE<br>THE ORDINARY.</span></div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#">NETFLIX</a>
+    <p>A little less scrolling. A lot more storytelling.</p>
+    <div class="footer-bottom"><span>Independent UI demo. Not affiliated with Netflix. Trailers open on YouTube; full films are not provided.</span><span>Made for movie nights.</span></div>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="active" data-view="home"><span>⌂</span>Home</button>
+    <button data-view="tv"><span>▣</span>TV Shows</button>
+    <button data-view="movies"><span>▷</span>Movies</button>
+    <button data-view="list"><svg><use href="#i-plus"/></svg>My List</button>
+  </nav>
+
+  <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailTitle">
+    <div class="detail-art" id="detailArt">
+      <button class="dialog-close icon-button" id="dialogClose" aria-label="Close details"><svg><use href="#i-close"/></svg></button>
+      <div class="detail-art-content"><span class="original-label"><span class="netflix-n">N</span><span>FEATURED TITLE</span></span><h2 id="detailTitle"></h2></div>
+    </div>
+    <div class="detail-body">
+      <div class="detail-actions"><a class="button button-white" id="trailerLink" href="#" target="_blank" rel="noopener noreferrer"><svg><use href="#i-play"/></svg>Watch Trailer</a><button class="round-button" id="detailSave" aria-label="Add to My List"><svg><use href="#i-plus"/></svg></button></div>
+      <div class="detail-columns">
+        <div><div class="detail-meta" id="detailMeta"></div><p class="detail-description" id="detailDescription"></p></div>
+        <div class="detail-facts" id="detailFacts"></div>
+      </div>
+      <div class="trailer-note"><svg><use href="#i-external"/></svg>Trailers open on YouTube. This is a browsing demo, not a streaming service.</div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
